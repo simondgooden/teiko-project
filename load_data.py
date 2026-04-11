@@ -58,6 +58,7 @@ def load_data():
 
     with open(CSV_FILE, newline="") as f:
         reader = csv.DictReader(f)
+        
         for row in reader:
             subject_id = row["subject"]
             # only store subject once for all samples
