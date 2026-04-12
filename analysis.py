@@ -8,7 +8,7 @@ from scipy import stats
 
 DB_FILE = "output.db"
 
-# sql query to calculate frequency of given cell types per sample
+# part2: query to calculate frequency of given cell types per sample
 CELL_FREQUENCY_QUERY = """
 SELECT
     cc.sample_id AS sample,
@@ -20,7 +20,7 @@ FROM cell_counts cc
 ORDER BY cc.sample_id, cc.cell_type
 """
 
-# similar query but now filtering for melanoma + miraclib + PBMC samples
+# part3: similar query but now filtering for melanoma + miraclib + PBMC samples
 RESPONDER_COMPARISON_QUERY = """
 SELECT
     cc.sample_id AS sample,
@@ -37,6 +37,22 @@ WHERE sub.indication = 'melanoma'
   AND sa.sample_type = 'PBMC'
   AND sub.response IS NOT NULL
 ORDER BY cc.sample_id, cc.cell_type
+"""
+
+# part4: query for baseline of melanoma + miraclib + PBMC at time=0
+BASELINE_QUERY = """
+SELECT
+    sa.sample_id,
+    sub.subject_id,
+    sub.project,
+    sub.response,
+    sub.gender
+FROM samples sa
+JOIN subjects sub ON sub.subject_id = sa.subject_id
+WHERE sub.indication = 'melanoma'
+  AND sub.treatment = 'miraclib'
+  AND sa.sample_type = 'PBMC'
+  AND sa.time_from_treatment_start = 0
 """
 
 
@@ -103,3 +119,31 @@ def plot_responder_boxplot(output_dir="figures"):
     plt.close(fig)
 
     return path
+
+
+def get_baseline_summary():
+    conn = sqlite3.connect(DB_FILE)
+    df = pd.read_sql_query(BASELINE_QUERY, conn)
+    conn.close()
+
+    # return one row per subject for response and gender breakdowns
+    subjects = df.drop_duplicates(subset="subject_id")
+
+    return {
+        "samples": df,
+        "samples_per_project": (
+            df.groupby("project")["sample_id"]
+            .count()
+            .reset_index(name="count")
+        ),
+        "response_counts": (
+            subjects.groupby("response")["subject_id"]
+            .count()
+            .reset_index(name="count")
+        ),
+        "gender_counts": (
+            subjects.groupby("gender")["subject_id"]
+            .count()
+            .reset_index(name="count")
+        ),
+    }
