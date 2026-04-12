@@ -1,0 +1,6 @@
+population,u_statistic,p_value,significant
+b_cell,459975.5,0.055748,False
+cd4_t_cell,515255.0,0.013407,True
+cd8_t_cell,478178.0,0.639199,False
+monocyte,466525.0,0.163509,False
+nk_cell,464546.5,0.12106,False
