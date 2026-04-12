@@ -10,7 +10,6 @@ from analysis import (
 st.set_page_config(page_title="Teiko Technical", layout="wide")
 st.title("Teiko Technical")
 
-
 # part2: cell frequency table
 st.header("Part 2: Cell Population Frequencies")
 st.write("Relative frequency of each immune cell population per sample")
@@ -59,7 +58,7 @@ fig.update_layout(height=500)
 st.plotly_chart(fig, width="stretch")
 
 st.subheader("Statistical Report")
-st.write("Mann-Whitney U test for each cell population (p < 0.05 = significant).")
+st.write("Mann-Whitney U test for each cell population (p < 0.05 = significant)")
 stat_df = get_statistical_report()
 st.dataframe(stat_df, width="stretch")
 
@@ -67,7 +66,7 @@ st.dataframe(stat_df, width="stretch")
 # part4: summary for baseline question
 st.header("Part 4: Baseline Subset Analysis")
 st.write(
-    "Melanoma PBMC samples at baseline (time=0) from patients treated with miraclib."
+    "Melanoma PBMC samples at baseline (time=0) from patients treated with miraclib"
 )
 
 summary = get_baseline_summary()
